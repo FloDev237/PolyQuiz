@@ -71,7 +71,7 @@ const seedDB = async () => {
     await connectDB();
     await Question.deleteMany(); // purge
     await Question.insertMany(questions);
-    console.log('✅ Base de données peuplée avec succès !');
+    console.log('Base de données peuplée avec succès !');
     process.exit(0);
   } catch (err) {
     console.error(' Erreur lors du seeding:', err);
