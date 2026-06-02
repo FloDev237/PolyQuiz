@@ -41,7 +41,7 @@ const quizReducer = (state, action) => {
 };
 
 export const QuizEngine = () => {
-  const { data, loading, error } = useFetch('/questions.json');
+  const { data, loading, error } = useFetch('http://localhost:5000/api/questions');
   const [state, dispatch] = useReducer(quizReducer, initialState);
   const { updateBestScoreAndTime } = useUser(); // ← on utilise la nouvelle fonction
   const navigate = useNavigate();
@@ -104,8 +104,8 @@ export const QuizEngine = () => {
     dispatch({ type: 'ANSWER_QUESTION', payload: { selected: option } });
   };
 
-  if (loading) return <div className="loader">⏳ Chargement...</div>;
-  if (error) return <div className="error">❌ {error}</div>;
+  if (loading) return <div className="loader"> Chargement...</div>;
+  if (error) return <div className="error">{error}</div>;
   if (!data) return null;
 
   if (state.status === 'idle') {

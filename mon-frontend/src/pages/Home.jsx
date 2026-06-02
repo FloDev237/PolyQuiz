@@ -7,18 +7,33 @@ export const Home = () => {
   const { setPseudo, bestScore } = useUser();
   const navigate = useNavigate();
 
-  const handleStart = (e) => {
-    e.preventDefault();
-    if (inputPseudo.trim()) {
-      setPseudo(inputPseudo.trim());
+ // Au lieu de simplement setPseudo en local, on appelle l'API de login
+  const handleStart = async (e) => {
+  e.preventDefault();
+  if (!inputPseudo.trim()) return;
+  try {
+    const res = await fetch('http://localhost:5000/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pseudo: inputPseudo })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      localStorage.setItem('token', data.token);
+      setPseudo(data.user.pseudo);  // contexte global
       navigate('/quiz');
+    } else {
+      alert(data.message);
     }
-  };
+  } catch (err) {
+    alert('Erreur de connexion au serveur');
+  }
+};
 
   return (
     <div className="home-container">
       <div className="glass-card">
-        <h1>🏆Bienvenu Au PolyQuiz</h1>
+        <h1>Bienvenu Au PolyQuiz</h1>
         <p className="subtitle">Challenge ultime – Culture sportive & manga</p>
         <form onSubmit={handleStart}>
           <input
@@ -32,7 +47,7 @@ export const Home = () => {
         </form>
         {bestScore > 0 && (
           <div className="best-score">
-            🌟 Meilleur score : <strong>{bestScore}</strong>
+             Meilleur score : <strong>{bestScore}</strong>
           </div>
         )}
       </div>

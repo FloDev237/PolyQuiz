@@ -4,6 +4,7 @@ import { QuizEngine } from './pages/QuizEngine';
 import { Results } from './pages/Results';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { UserProvider } from './context/UserContext';
+import { Leaderboard } from './pages/Leaderboard';
 
 function App() {
   return (
@@ -27,6 +28,10 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/leaderboard" 
+          element={<Leaderboard />} 
+          />
+
         </Routes>
       </BrowserRouter>
     </UserProvider>
